@@ -1,0 +1,1 @@
+C:\Users\vanar\OneDrive\Документы\GitHub\-\программирование_rust\first_prodject\word-count\target\debug\word-count.exe: C:\Users\vanar\OneDrive\Документы\GitHub\-\программирование_rust\first_prodject\word-count\src\main.rs

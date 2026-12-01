@@ -147,3 +147,46 @@ win_12 = win1 | win2
 los2 = set([x for x in game if all(el in win_12 for el in hod(x))])
 print('#21', min(los2))
 '''
+'''
+# без номера
+from functools import lru_cache
+@lru_cache(500000)
+
+def f(a, h):
+    if (h == 2 or h == 4) and a >= 52:
+        return 1
+    elif h == 4 and a <= 52: 
+        return 0
+    elif h < 4 and a >= 52:
+        return 0
+    else:
+        if h % 2 != 0:
+            return f(a+1, h+1) or f(a+4, h+1) or f(a*2, h+1)
+        else:
+            return f(a+1, h+1) and f(a+4, h+1) and f(a*2, h+1)
+
+def f1(a, h):
+    if h == 2 and a >= 52:
+        return 1
+    elif h == 2 and a < 52: 
+        return 0
+    elif h < 2 and a >= 52:
+        return 0
+    else:
+        if h % 2 != 0:
+            return f(a+1, h+1) or f(a+4, h+1) or f(a*2, h+1)
+        else:
+            return f(a+1, h+1) and f(a+4, h+1) and f(a*2, h+1)
+
+for i in range(100000):
+    f(i, 0)
+    f1(i, 0)
+        
+for x in range(1, 52):
+    if f(x,0) == 1:
+        print(x)
+
+for x in range(1, 52):
+    if f1(x, 0) == 1:
+        print(x)
+'''
